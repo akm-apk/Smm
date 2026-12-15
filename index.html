@@ -285,7 +285,7 @@ $("btnOrder").onclick = async () => {
       t.set(doc(collection(db, "orders")), {uid: user.uid, email: user.email, serviceId: s.id, serviceName: s.name,
         link, qty, charge, status: "pending", createdAt: serverTimestamp()});
     });
-    $("oLink").value = ""; $("oQty").value = ""; updInfo(); alert("অর্ডার হয়েছে ✅");
+    $("oLink").value = ""; $("oQty").value = ""; updInfo(); alert("অর্ডার হয়েছে -✅");
   } catch (e) { alert(e.message); }
 };
 
