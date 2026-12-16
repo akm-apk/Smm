@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#d95f0e"><title>SMM Panel</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--g:#05C191;--gd:#04a77c;--o:#FF6B00;--cream:#FFF8EC;--ink:#1A1A1A;--mut:#535353;--line:#eadfca}
@@ -139,6 +140,41 @@ select option{background:#fff}
 @keyframes float{50%{transform:translateY(-10px)}}
 .mock{animation:float 5s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ===== Mockup look ===== */
+body{background:radial-gradient(circle at 20% 30%,#ffc58a 0,transparent 35%),radial-gradient(circle at 80% 70%,#ffb46b 0,transparent 38%),#fdebdc;background-attachment:fixed}
+body:before,body:after{content:"";position:fixed;z-index:-1;pointer-events:none;width:60vw;height:150px;background:linear-gradient(120deg,#ff9a3d,#b84a08)}
+body:before{top:-60px;right:-8vw;border-radius:0 0 30% 70%/0 0 60% 100%}
+body:after{bottom:-60px;left:-8vw;border-radius:40% 60% 0 0/100% 70% 0 0}
+.logo{color:#6b2608;font-size:28px}.logo:before{content:"🚀 "}.logo b{color:#f4780b}
+body:has(#app:not(.hide)) header.top{background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+body:has(#app:not(.hide)) header .c{max-width:none}
+#topx{display:none;gap:12px;align-items:center}body:has(#app:not(.hide)) #topx{display:flex}
+#topx>*{height:44px;min-width:44px;border-radius:99px;border:2px solid #ffc58a;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;cursor:pointer;font:600 14px Poppins,sans-serif}
+@media(max-width:600px){#chip{display:none!important}}
+.drawer{background:linear-gradient(180deg,#ffe6cf,#ffd2a6);color:var(--ink)}
+.drawer .dprof{background:var(--glass);border-color:#fff}
+.drawer .av{position:relative;width:88px;height:88px}.drawer .av:after{content:"";position:absolute;right:4px;top:6px;width:14px;height:14px;border-radius:50%;background:#17b312;border:2px solid #fff}
+.dbal{background:linear-gradient(135deg,#0d7a0a,#1fc41a)}.dbal:before{content:"👑"}
+.drawer .dh{background:var(--grad);color:#fff;border-radius:16px;padding:16px;font-size:14px;margin:14px 0 10px}
+.drawer>button,.drawer>a{background:var(--glass);color:#5a1f05}
+.drawer>button:hover,.drawer>a:hover{background:#fff}
+.drawer>button.on{background:linear-gradient(90deg,#ffc58a,#ffdcb4);box-shadow:var(--sh)}
+.drawer i{width:30px;color:#6b2608}
+.drawer:after{content:"Powered by AKMBoost 🧡";display:block;text-align:center;font:italic 600 14px cursive;color:#fff;background:var(--grad);border-radius:60% 40% 16px 16px/40% 40% 16px 16px;padding:28px 8px 14px;margin-top:18px}
+.sc .si{background:rgba(255,205,160,.6);box-shadow:none;color:#e8650c;width:64px;height:64px;border-radius:20px;font-size:28px}
+.sc .v{color:var(--ink);font-size:20px}
+.plats button{height:68px;font-size:24px}.plats button.on{background:var(--grad);color:#fff}
+.fi{position:relative}.fi>i{position:absolute;left:16px;top:50%;transform:translateY(-50%);pointer-events:none;font-size:18px;color:#6b4a38}
+.fi>input,.fi>select{padding-left:48px}
+.fi>button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;border-radius:99px;background:var(--grad);color:#fff;width:64px;height:40px;cursor:pointer}
+.det{border-radius:22px}.dhd{font-size:19px;padding:20px}.dhd:before{content:"ⓘ  "}
+.dbd{position:relative;min-height:150px}.dbd:after{content:"📣";position:absolute;right:14px;bottom:10px;font-size:76px;transform:rotate(-12deg);pointer-events:none}
+.dbd .dg,.dbd>.dv,.dbd>.dl{margin-right:100px}.dg{grid-template-columns:1fr}
+body.dark{--ink:#fff1e4;--mut:#d8b89f;--glass:rgba(70,36,16,.6);--line:rgba(255,190,130,.2);background:#24120a}
+body.dark :is(.card,.box,.sc,.mock,details,.det,header.top){border-color:rgba(255,190,130,.2)}
+body.dark :is(input,select,select option,.plats button,.tabs button,.plat span,.mock .it){background:#3a2012;color:var(--ink)}
+body.dark .drawer{background:#2e180c}body.dark .drawer :is(i,button,a){color:#ffe0c4}body.dark .drawer>button.on{background:var(--grad)}
+body.dark .logo{color:#fff1e4}
 </style></head><body>
 <div id="errbar"></div>
 <script>window.showErr=function(m){var e=document.getElementById("errbar");e.textContent=m;e.style.display="block"};window.addEventListener("error",function(e){showErr("Error: "+e.message)});window.addEventListener("unhandledrejection",function(e){showErr("Error: "+(e.reason&&e.reason.message||e.reason))});setTimeout(function(){if(!window.__loaded)showErr("Script failed to load. Check internet / try Chrome with Desktop site OFF.")},4000);</script>
@@ -147,7 +183,7 @@ select option{background:#fff}
 <header class="top"><div class="c">
   <a class="logo" href="#"><span style="color:var(--g)" class="brand">YourPanel</span></a>
   <nav id="lnav"><a href="#home">Home</a><a href="#services">Services</a><a href="#why">Why Us</a><a href="#faq">FAQ</a></nav>
-  <div class="hb"><button class="btn o js-login" id="hSignin">Sign In</button><button class="btn js-login" id="hSignup">Get Started</button></div>
+  <div id="topx"><a href="https://t.me/akmboost" target="_blank" rel="noopener" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a><button id="theme" aria-label="Dark mode"><i class="fa-solid fa-moon"></i></button><div id="chip"></div></div><div class="hb"><button class="btn o js-login" id="hSignin">Sign In</button><button class="btn js-login" id="hSignup">Get Started</button></div>
 </div></header>
 
 <!-- ========== LANDING ========== -->
@@ -220,29 +256,29 @@ select option{background:#fff}
     <div class="dprof"><div class="av" id="av"></div><div id="uname2" style="font-weight:700"></div>
       <div class="dbal"><span id="bal2">৳0</span><button class="plus" data-t="deposit">+</button></div></div>
     <div class="dh">ORDER &amp; SERVICES</div>
-    <button data-t="order" class="on">🛒 New Order</button>
-    <button data-t="deposit">💳 Add Funds</button>
-    <button data-t="svc">⚙️ Services</button>
-    <button data-t="orders">📦 My Orders</button>
-    <a href="https://t.me/akmboost" target="_blank" rel="noopener noreferrer">✈️ Telegram Channel</a>
-    <button id="dOut">🚪 Logout</button>
+    <button data-t="order" class="on"><i class="fa-solid fa-cart-shopping"></i> New Order</button>
+    <button data-t="deposit"><i class="fa-solid fa-wallet"></i> Add Funds</button>
+    <button data-t="svc"><i class="fa-solid fa-gear"></i> Services</button>
+    <button data-t="orders"><i class="fa-solid fa-box"></i> My Orders</button>
+    <a href="https://t.me/akmboost" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-telegram"></i> Telegram Channel</a>
+    <button id="dOut"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
   </aside>
 
   <div class="stats4">
-    <div class="sc"><div class="si">👤</div><div><div class="l">User Name</div><div class="v" id="uname"></div><div class="muted" id="uemail" style="font-size:11px"></div></div></div>
-    <div class="sc"><div class="si">🛒</div><div><div class="l">My Orders</div><div class="v" id="stOrders">0</div></div></div>
-    <div class="sc"><div class="si">🧩</div><div><div class="l">All Services</div><div class="v" id="stServices">0</div></div></div>
-    <div class="sc"><div class="si">💰</div><div><div class="l">My Balance</div><div class="v" id="bal">৳0</div></div></div>
+    <div class="sc"><div class="si"><i class="fa-solid fa-users"></i></div><div><div class="l">User Name</div><div class="v" id="uname"></div><div class="muted" id="uemail" style="font-size:11px"></div></div></div>
+    <div class="sc"><div class="si"><i class="fa-solid fa-cart-shopping"></i></div><div><div class="l">My Orders</div><div class="v" id="stOrders">0</div></div></div>
+    <div class="sc"><div class="si"><i class="fa-solid fa-table-cells-large"></i></div><div><div class="l">All Services</div><div class="v" id="stServices">0</div></div></div>
+    <div class="sc"><div class="si"><i class="fa-solid fa-coins"></i></div><div><div class="l">Total Balance</div><div class="v" id="bal">৳0</div></div></div>
   </div>
 
   <div class="plats" id="plats">
     <button data-p="" class="on">All</button>
-    <button data-p="facebook" style="color:#1877f2">f</button>
-    <button data-p="instagram" style="color:#d62976">IG</button>
-    <button data-p="tiktok">♪</button>
-    <button data-p="youtube" style="color:#f00">▶</button>
-    <button data-p="telegram" style="color:#229ed9">✈</button>
-    <button data-p="twitter">𝕏</button>
+    <button data-p="facebook" style="color:#1877f2"><i class="fa-brands fa-facebook"></i></button>
+    <button data-p="instagram" style="color:#d62976"><i class="fa-brands fa-instagram"></i></button>
+    <button data-p="tiktok"><i class="fa-brands fa-tiktok"></i></button>
+    <button data-p="youtube" style="color:#f00"><i class="fa-brands fa-youtube"></i></button>
+    <button data-p="telegram" style="color:#229ed9"><i class="fa-brands fa-telegram"></i></button>
+    <button data-p="twitter"><i class="fa-brands fa-x-twitter"></i></button>
   </div>
 
   <div class="tabs" id="nav">
@@ -253,11 +289,11 @@ select option{background:#fff}
   </div>
 
   <section id="t-order" class="card">
-    <input id="oSearch" placeholder="🔍 Search services">
-    <label class="lb">Category</label><select id="oCat"></select>
-    <label class="lb">Service</label><select id="oService"></select>
+    <div class="fi"><i class="fa-solid fa-magnifying-glass"></i><input id="oSearch" placeholder="Search services..."><button type="button" aria-label="Search" onclick="oSearch.focus()"><i class="fa-solid fa-magnifying-glass"></i></button></div>
+    <label class="lb">Category</label><div class="fi"><i id="icCat"></i><select id="oCat"></select></div>
+    <label class="lb">Service</label><div class="fi"><i id="icSvc"></i><select id="oService"></select></div>
     <div class="muted" id="oInfo"></div>
-    <label class="lb">Link</label><input id="oLink" placeholder="Post / profile URL">
+    <label class="lb">Link</label><div class="fi"><i class="fa-solid fa-link"></i><input id="oLink" placeholder="Enter your profile URL"></div>
     <label class="lb">Quantity</label><input id="oQty" type="number" placeholder="Quantity">
     <div class="charge"><span>Total charge</span><b id="oCharge">৳0</b></div>
     <button class="btn" style="width:100%" id="btnOrder">Place Order</button>
@@ -302,6 +338,10 @@ const MIN_DEPOSIT = 20;
 /* ====================================== */
 
 window.__loaded = true;
+document.querySelector(".logo .brand").innerHTML = "AKM<b>Boost</b>";
+const setTheme = d => { document.body.classList.toggle("dark", d); document.querySelector("#theme i").className = "fa-solid fa-" + (d ? "sun" : "moon"); };
+try { setTheme(localStorage.getItem("dark") === "1"); } catch {}
+document.getElementById("theme").onclick = () => { const d = !document.body.classList.contains("dark"); setTheme(d); try { localStorage.setItem("dark", d ? "1" : "0"); } catch {} };
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app), db = getFirestore(app);
 const $ = id => document.getElementById(id);
@@ -349,7 +389,7 @@ onAuthStateChanged(auth, async u => {
   $("app").classList.toggle("hide", !u);
   if (!u) { document.querySelectorAll(".js-login").forEach(b => b.classList.remove("hide")); return; }
   document.querySelectorAll(".js-login").forEach(b => b.classList.toggle("hide", !!u));
-  $("uname").textContent = u.displayName || u.email.split("@")[0]; $("uname2").textContent = u.displayName || u.email; $("av").style.backgroundImage = u.photoURL ? `url("${u.photoURL}")` : ""; $("uemail").textContent = u.email;
+  $("uname").textContent = u.displayName || u.email.split("@")[0]; $("uname2").textContent = u.displayName || u.email; $("av").style.backgroundImage = u.photoURL ? `url("${u.photoURL}")` : ""; $("uemail").textContent = u.email; $("chip").textContent = u.email.split("@")[0];
 
   const uref = doc(db, "users", u.uid);
   if (!(await getDoc(uref)).exists())
@@ -380,7 +420,11 @@ function table(id, heads, rows, fn) {
 /* ---------- অর্ডার ---------- */
 const cur = () => services.find(s => s.id === $("oService").value);
 function updInfo() {
-  const s = cur(); renderDetails(s); if (!s) { $("oInfo").textContent = "No services yet"; return; }
+  const s = cur();
+  const name = ((s?.category || "") + " " + (s?.name || "")).toLowerCase();
+  const p = ["facebook","instagram","tiktok","youtube","telegram","twitter"].find(x => name.includes(x));
+  $("icCat").className = p ? "fa-brands fa-" + (p === "twitter" ? "x-twitter" : p) : "fa-solid fa-layer-group";
+  $("icSvc").className = "fa-solid fa-thumbs-up"; renderDetails(s); if (!s) { $("oInfo").textContent = "No services yet"; return; }
   $("oInfo").textContent = `মিন: ${s.min} • ম্যাক্স: ${s.max}`;
   $("oCharge").textContent = tk((+$("oQty").value || 0) * s.rate / 1000);
 }
