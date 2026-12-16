@@ -83,6 +83,18 @@ th{background:var(--cream);text-align:left}td,th{padding:9px;border-bottom:1px s
 .dv{background:var(--cream);border-radius:10px;padding:9px 11px;margin-top:3px;font-size:14px;word-break:break-word}.dpre{white-space:pre-wrap}
 .wa{position:fixed;right:16px;bottom:18px;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.28);z-index:60}
 .wa.tg{bottom:90px;background:#229ed9}.wa.tg:hover{background:#1b8bc0}.wa:hover{background:#1ebe5b}.wa svg{width:32px;height:32px}
+/* ===== PC layout ===== */
+@media(min-width:1100px){
+  header .c,#app>.c{max-width:none;padding:0 24px}
+  #app{padding:82px 0 30px 270px}
+  #drawer{top:67px;width:270px;transform:none;border-right:1px solid var(--line);z-index:40}
+  #burger,#nav,#ov{display:none!important}
+  .plats button{flex:1}
+  #t-order:not(.hide){display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.7fr);grid-template-rows:repeat(11,auto) 1fr;column-gap:22px}
+  #t-order>*{grid-column:1}
+  #t-order>#svcDetails{grid-column:2;grid-row:1/-1;align-self:start;margin-top:0}
+  #btnOrder{align-self:start}
+}
 </style></head><body>
 <div id="errbar"></div>
 <script>window.showErr=function(m){var e=document.getElementById("errbar");e.textContent=m;e.style.display="block"};window.addEventListener("error",function(e){showErr("Error: "+e.message)});window.addEventListener("unhandledrejection",function(e){showErr("Error: "+(e.reason&&e.reason.message||e.reason))});setTimeout(function(){if(!window.__loaded)showErr("Script failed to load. Check internet / try Chrome with Desktop site OFF.")},4000);</script>
@@ -373,11 +385,12 @@ $("btnOrder").onclick = async () => {
   if (!(qty >= s.min && qty <= s.max)) return alert(`Quantity must be between ${s.min} and ${s.max}`);
   const charge = Math.round(qty * s.rate / 1000 * 100) / 100;
   try {
+    const orderRef = doc(collection(db, "orders"));
     await runTransaction(db, async t => {
       const ref = doc(db, "users", user.uid), snap = await t.get(ref), bal = snap.data().balance || 0;
       if (bal < charge) throw new Error("Not enough balance. Please add funds first.");
-      t.update(ref, {balance: Math.round((bal - charge) * 100) / 100});
-      t.set(doc(collection(db, "orders")), {uid: user.uid, email: user.email, serviceId: s.id, serviceName: s.name,
+      t.update(ref, {balance: Math.round((bal - charge) * 100) / 100, lastOrderId: orderRef.id});
+      t.set(orderRef, {uid: user.uid, email: user.email, serviceId: s.id, serviceName: s.name,
         link, qty, charge, status: "pending", createdAt: serverTimestamp()});
     });
     $("oLink").value = ""; $("oQty").value = ""; updInfo(); alert("Order placed ✅");
@@ -403,3 +416,4 @@ $("btnDeposit").onclick = async () => {
 </a>
 </body>
 </html>
+      
