@@ -58,7 +58,25 @@ th{background:var(--cream);text-align:left}td,th{padding:9px;border-bottom:1px s
 .tag{padding:3px 10px;border-radius:99px;background:#eee;font-size:12px;font-weight:600}
 .pending{background:#fff1d6;color:#9a5b00}.approved,.completed{background:#d9f7ec;color:#04785a}.rejected,.cancelled{background:#fde1df;color:#b42318}.processing{background:#dde8ff;color:#1d4ed8}
 .charge{display:flex;justify-content:space-between;background:var(--cream);padding:12px 14px;border-radius:12px;margin:8px 0;font-weight:600}
-#errbar{position:fixed;left:10px;right:10px;bottom:10px;z-index:999;background:#b42318;color:#fff;padding:12px 14px;border-radius:12px;font:500 13px Poppins,system-ui,sans-serif;display:none}</style></head><body>
+#errbar{position:fixed;left:10px;right:10px;bottom:10px;z-index:999;background:#b42318;color:#fff;padding:12px 14px;border-radius:12px;font:500 13px Poppins,system-ui,sans-serif;display:none}
+.stats4{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:14px}@media(min-width:820px){.stats4{grid-template-columns:repeat(4,1fr)}}
+.sc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;gap:10px;align-items:center;min-width:0}
+.sc .si{font-size:24px;background:var(--cream);border-radius:14px;width:46px;height:46px;display:grid;place-items:center;flex:none}
+.sc .l{font-size:12px;color:var(--mut)}.sc .v{font-weight:800;font-size:16px;color:var(--g);word-break:break-all}
+.plats{display:flex;gap:8px;overflow-x:auto;margin-bottom:14px;padding-bottom:4px}
+.plats button{flex:none;min-width:52px;height:52px;padding:0 12px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font:700 15px Poppins,sans-serif;cursor:pointer}
+.plats button.on{border-color:var(--g);box-shadow:0 0 0 3px #05c19133}
+.lb{display:block;font-weight:600;margin:10px 0 2px;font-size:14px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:70}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:280px;max-width:84vw;background:var(--cream);z-index:80;transform:translateX(-105%);transition:transform .25s;padding:16px;overflow:auto}
+.drawer.open{transform:none}
+.dprof{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;text-align:center;margin-bottom:14px}
+.av{width:72px;height:72px;border-radius:50%;background:var(--g) center/cover;margin:0 auto 8px}
+.dbal{display:inline-flex;gap:8px;align-items:center;background:var(--g);color:#fff;font-weight:700;border-radius:99px;padding:4px 6px 4px 14px;margin-top:6px}
+.plus{width:28px;height:28px;padding:0;border-radius:50%;background:#fff;color:var(--g);border:0;font-weight:800;cursor:pointer}
+.dh{font-weight:800;font-size:12px;color:var(--mut);margin:10px 4px 6px;letter-spacing:.06em}
+.drawer>button{display:block;width:100%;text-align:left;padding:12px 14px;border-radius:12px;border:0;background:#fff;margin-bottom:6px;font:600 14px Poppins,sans-serif;cursor:pointer}
+</style></head><body>
 <div id="errbar"></div>
 <script>window.showErr=function(m){var e=document.getElementById("errbar");e.textContent=m;e.style.display="block"};window.addEventListener("error",function(e){showErr("Error: "+e.message)});window.addEventListener("unhandledrejection",function(e){showErr("Error: "+(e.reason&&e.reason.message||e.reason))});setTimeout(function(){if(!window.__loaded)showErr("Script failed to load. Check internet / try Chrome with Desktop site OFF.")},4000);</script>
 
@@ -66,7 +84,7 @@ th{background:var(--cream);text-align:left}td,th{padding:9px;border-bottom:1px s
 <header class="top"><div class="c">
   <a class="logo" href="#"><span style="color:var(--g)" class="brand">YourPanel</span></a>
   <nav id="lnav"><a href="#home">Home</a><a href="#services">Services</a><a href="#why">Why Us</a><a href="#faq">FAQ</a></nav>
-  <div class="hb"><button class="btn o js-login" id="hSignin">Sign In</button><button class="btn js-login" id="hSignup">Get Started</button><button class="btn gray hide" id="btnOut">Logout</button></div>
+  <div class="hb"><button class="btn o js-login" id="hSignin">Sign In</button><button class="btn js-login" id="hSignup">Get Started</button><button class="btn gray hide" id="burger">☰ Menu</button><button class="btn gray hide" id="btnOut">Logout</button></div>
 </div></header>
 
 <!-- ========== LANDING ========== -->
@@ -132,32 +150,60 @@ th{background:var(--cream);text-align:left}td,th{padding:9px;border-bottom:1px s
 
 <!-- ========== DASHBOARD ========== -->
 <div id="app" class="hide"><div class="c">
-  <div class="card me">
-    <div><div id="uname" style="font-weight:700"></div><div class="muted" id="uemail"></div></div>
-    <div style="text-align:right"><div class="muted">Balance</div><div class="bal" id="bal">৳0</div></div>
+
+  <div id="ov" class="ov hide"></div>
+  <aside id="drawer" class="drawer">
+    <div class="dprof"><div class="av" id="av"></div><div id="uname2" style="font-weight:700"></div>
+      <div class="dbal"><span id="bal2">৳0</span><button class="plus" data-t="deposit">+</button></div></div>
+    <div class="dh">ORDER &amp; SERVICES</div>
+    <button data-t="order">🛒 New Order</button>
+    <button data-t="deposit">💳 Add Funds</button>
+    <button data-t="svc">⚙️ Services</button>
+    <button data-t="orders">📦 My Orders</button>
+    <button id="dOut">🚪 Logout</button>
+  </aside>
+
+  <div class="stats4">
+    <div class="sc"><div class="si">👤</div><div><div class="l">User Name</div><div class="v" id="uname"></div><div class="muted" id="uemail" style="font-size:11px"></div></div></div>
+    <div class="sc"><div class="si">🛒</div><div><div class="l">My Orders</div><div class="v" id="stOrders">0</div></div></div>
+    <div class="sc"><div class="si">🧩</div><div><div class="l">All Services</div><div class="v" id="stServices">0</div></div></div>
+    <div class="sc"><div class="si">💰</div><div><div class="l">My Balance</div><div class="v" id="bal">৳0</div></div></div>
+  </div>
+
+  <div class="plats" id="plats">
+    <button data-p="" class="on">All</button>
+    <button data-p="facebook" style="color:#1877f2">f</button>
+    <button data-p="instagram" style="color:#d62976">IG</button>
+    <button data-p="tiktok">♪</button>
+    <button data-p="youtube" style="color:#f00">▶</button>
+    <button data-p="telegram" style="color:#229ed9">✈</button>
+    <button data-p="twitter">𝕏</button>
   </div>
 
   <div class="tabs" id="nav">
     <button data-t="order" class="on">New Order</button>
     <button data-t="deposit">Add Funds</button>
     <button data-t="orders">My Orders</button>
+    <button data-t="svc">Services</button>
     <button data-t="admin" id="adminTab" class="hide">Admin</button>
   </div>
 
   <section id="t-order" class="card">
-    <h3>New Order</h3>
-    <select id="oService"></select>
+    <input id="oSearch" placeholder="🔍 Search services">
+    <label class="lb">Category</label><select id="oCat"></select>
+    <label class="lb">Service</label><select id="oService"></select>
     <div class="muted" id="oInfo"></div>
-    <input id="oLink" placeholder="Link (post / profile URL)">
-    <input id="oQty" type="number" placeholder="Quantity">
+    <label class="lb">Link</label><input id="oLink" placeholder="Post / profile URL">
+    <label class="lb">Quantity</label><input id="oQty" type="number" placeholder="Quantity">
     <div class="charge"><span>Total charge</span><b id="oCharge">৳0</b></div>
     <button class="btn" style="width:100%" id="btnOrder">Place Order</button>
   </section>
 
   <section id="t-deposit" class="card hide">
     <h3>Add Funds</h3>
-    <p class="muted">Send money to the number below, then submit your Transaction ID.<br>bKash: <b id="bk"></b> &nbsp; Nagad: <b id="ng"></b></p>
-    <select id="dMethod"><option>bKash</option><option>Nagad</option></select>
+    <p class="muted">Send money to one of the numbers below, then submit your Transaction ID.</p>
+    <div id="payInfo" class="muted" style="margin-bottom:6px"></div>
+    <select id="dMethod"></select>
     <input id="dAmount" type="number" placeholder="Amount (৳)">
     <input id="dTrx" placeholder="Transaction ID">
     <button class="btn" style="width:100%" id="btnDeposit">Submit</button>
@@ -166,6 +212,7 @@ th{background:var(--cream);text-align:left}td,th{padding:9px;border-bottom:1px s
   </section>
 
   <section id="t-orders" class="card hide"><h3>My Orders</h3><div class="scroll"><table id="myOrders"></table></div></section>
+  <section id="t-svc" class="card hide"><h3>All Services</h3><div class="scroll"><table id="svcList"></table></div></section>
 
   <section id="t-admin" class="hide">
     <div class="card"><h3>Add Service</h3>
@@ -209,7 +256,14 @@ const $ = id => document.getElementById(id);
 const tk = n => "৳" + (Math.round(n * 100) / 100);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let user = null, isAdmin = false, services = [], unsubs = [];
-$("bk").textContent = BKASH; $("ng").textContent = NAGAD;
+function renderPay(list) {
+  if (!list.length) list = [{name: "bKash", number: BKASH}, {name: "Nagad", number: NAGAD}];
+  $("payInfo").innerHTML = list.map(m => `<div>• <b>${esc(m.name)}</b>: ${esc(m.number)}${m.note ? " <i>(" + esc(m.note) + ")</i>" : ""}</div>`).join("");
+  const cur = $("dMethod").value;
+  $("dMethod").innerHTML = list.map(m => `<option>${esc(m.name)}</option>`).join("");
+  if (cur) $("dMethod").value = cur;
+}
+renderPay([]);
 
 const doLogin = async () => {
   const p = new GoogleAuthProvider();
@@ -225,37 +279,44 @@ getRedirectResult(auth).catch(e => showErr(e.code + " — " + e.message));
 document.querySelectorAll(".js-login").forEach(b => b.onclick = doLogin);
 $("btnOut").onclick = () => signOut(auth);
 
-document.querySelectorAll("#nav button").forEach(b => b.onclick = () => {
-  document.querySelectorAll("#nav button").forEach(x => x.classList.toggle("on", x === b));
-  ["order","deposit","orders","admin"].forEach(t => $("t-" + t).classList.toggle("hide", t !== b.dataset.t));
-});
+const TABS = ["order","deposit","orders","svc","admin"];
+const closeDrawer = () => { $("drawer").classList.remove("open"); $("ov").classList.add("hide"); };
+function showTab(t) {
+  TABS.forEach(x => $("t-" + x).classList.toggle("hide", x !== t));
+  document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
+  closeDrawer(); scrollTo({top: 0});
+}
+document.querySelectorAll("[data-t]").forEach(b => b.onclick = () => showTab(b.dataset.t));
+$("burger").onclick = () => { $("drawer").classList.add("open"); $("ov").classList.remove("hide"); };
+$("ov").onclick = closeDrawer;
+$("dOut").onclick = () => signOut(auth);
 
 onAuthStateChanged(auth, async u => {
   unsubs.forEach(f => f()); unsubs = [];
   user = u;
   $("landing").classList.toggle("hide", !!u); $("lnav").classList.toggle("hide", !!u);
   $("app").classList.toggle("hide", !u);
-  if (!u) { document.querySelectorAll(".js-login").forEach(b => b.classList.remove("hide")); $("btnOut").classList.add("hide"); return; }
+  if (!u) { document.querySelectorAll(".js-login").forEach(b => b.classList.remove("hide")); $("btnOut").classList.add("hide"); $("burger").classList.add("hide"); return; }
   isAdmin = ADMIN_EMAILS.includes(u.email);
   $("adminTab").classList.toggle("hide", !isAdmin);
-  document.querySelectorAll(".js-login").forEach(b => b.classList.toggle("hide", !!u)); $("btnOut").classList.toggle("hide", !u);
-  $("uname").textContent = u.displayName || ""; $("uemail").textContent = u.email;
+  document.querySelectorAll(".js-login").forEach(b => b.classList.toggle("hide", !!u)); $("btnOut").classList.toggle("hide", !u); $("burger").classList.toggle("hide", !u);
+  $("uname").textContent = u.displayName || u.email.split("@")[0]; $("uname2").textContent = u.displayName || u.email; $("av").style.backgroundImage = u.photoURL ? `url("${u.photoURL}")` : ""; $("uemail").textContent = u.email;
 
   const uref = doc(db, "users", u.uid);
   if (!(await getDoc(uref)).exists())
     await setDoc(uref, {email: u.email, name: u.displayName || "", balance: 0, createdAt: serverTimestamp()});
 
-  unsubs.push(onSnapshot(uref, s => $("bal").textContent = tk(s.data()?.balance || 0)));
+  unsubs.push(onSnapshot(uref, s => { const b = tk(s.data()?.balance || 0); $("bal").textContent = b; $("bal2").textContent = b; }));
+  unsubs.push(onSnapshot(doc(db, "settings", "payments"), s => renderPay(s.data()?.methods || []), () => {}));
   unsubs.push(onSnapshot(collection(db, "services"), s => {
     services = s.docs.map(d => ({id: d.id, ...d.data()}));
-    $("oService").innerHTML = services.map(x => `<option value="${x.id}">${esc(x.name)} — ${tk(x.rate)}/১০০০</option>`).join("");
-    updInfo(); renderAdminServices();
+    $("stServices").textContent = services.length; fillCats(); renderSvcList(); renderAdminServices();
   }));
-  unsubs.push(onSnapshot(query(collection(db, "orders"), where("uid", "==", u.uid)), s =>
-    table("myOrders", ["সার্ভিস","লিংক","পরিমাণ","খরচ","স্ট্যাটাস"], sortNew(s), o =>
-      [esc(o.serviceName), esc(o.link), o.qty, tk(o.charge), st(o.status)])));
+  unsubs.push(onSnapshot(query(collection(db, "orders"), where("uid", "==", u.uid)), s => ($("stOrders").textContent = s.size,
+    table("myOrders", ["Service","Link","Qty","Charge","Status"], sortNew(s), o =>
+      [esc(o.serviceName), esc(o.link), o.qty, tk(o.charge), st(o.status)]))));
   unsubs.push(onSnapshot(query(collection(db, "deposits"), where("uid", "==", u.uid)), s =>
-    table("myDeposits", ["মেথড","পরিমাণ","TrxID","স্ট্যাটাস"], sortNew(s), d =>
+    table("myDeposits", ["Method","Amount","TrxID","Status"], sortNew(s), d =>
       [esc(d.method), tk(d.amount), esc(d.trxId), st(d.status)])));
 
   if (isAdmin) {
@@ -280,38 +341,64 @@ function table(id, heads, rows, fn) {
 /* ---------- অর্ডার ---------- */
 const cur = () => services.find(s => s.id === $("oService").value);
 function updInfo() {
-  const s = cur(); if (!s) { $("oInfo").textContent = "কোনো সার্ভিস নেই"; return; }
+  const s = cur(); if (!s) { $("oInfo").textContent = "No services yet"; return; }
   $("oInfo").textContent = `মিন: ${s.min} • ম্যাক্স: ${s.max}`;
   $("oCharge").textContent = tk((+$("oQty").value || 0) * s.rate / 1000);
 }
+let curPlat = "", shown = [];
+function fillCats() {
+  const q = $("oSearch").value.toLowerCase();
+  shown = services.filter(x => (!curPlat || ((x.category || "") + " " + x.name).toLowerCase().includes(curPlat))
+    && (x.name + " " + (x.category || "")).toLowerCase().includes(q));
+  const cats = [...new Set(shown.map(x => x.category || "General"))], old = $("oCat").value;
+  $("oCat").innerHTML = cats.map(c => `<option>${esc(c)}</option>`).join("");
+  if (cats.includes(old)) $("oCat").value = old;
+  fillSvc();
+}
+function fillSvc() {
+  const c = $("oCat").value, items = shown.filter(x => (x.category || "General") === c), old = $("oService").value;
+  $("oService").innerHTML = items.map(x => `<option value="${x.id}">${esc(x.name)} — ${tk(x.rate)}/1000</option>`).join("");
+  if (items.some(i => i.id === old)) $("oService").value = old;
+  updInfo();
+}
+function renderSvcList() {
+  table("svcList", ["Service","Category","Rate/1000","Min","Max"], [...services].sort((a, b) => (a.category || "").localeCompare(b.category || "")),
+    x => [esc(x.name), esc(x.category || "General"), tk(x.rate), x.min, x.max]);
+}
+$("oSearch").oninput = fillCats; $("oCat").onchange = fillSvc;
+document.querySelectorAll("#plats button").forEach(b => b.onclick = () => {
+  curPlat = b.dataset.p;
+  document.querySelectorAll("#plats button").forEach(x => x.classList.toggle("on", x === b));
+  showTab("order"); fillCats();
+});
 $("oService").onchange = updInfo; $("oQty").oninput = updInfo;
 
 $("btnOrder").onclick = async () => {
   const s = cur(), qty = +$("oQty").value, link = $("oLink").value.trim();
   if (!s) return alert("Select a service");
-  if (!/^https?:\/\//.test(link)) return alert("সঠিক লিংক দিন");
-  if (!(qty >= s.min && qty <= s.max)) return alert(`পরিমাণ ${s.min} থেকে ${s.max} এর মধ্যে হতে হবে`);
+  if (!/^https?:\/\//.test(link)) return alert("Enter a valid link");
+  if (!(qty >= s.min && qty <= s.max)) return alert(`Quantity must be between ${s.min} and ${s.max}`);
   const charge = Math.round(qty * s.rate / 1000 * 100) / 100;
   try {
     await runTransaction(db, async t => {
       const ref = doc(db, "users", user.uid), snap = await t.get(ref), bal = snap.data().balance || 0;
-      if (bal < charge) throw new Error("ব্যালেন্স যথেষ্ট নেই, আগে ডিপোজিট করুন");
+      if (bal < charge) throw new Error("Not enough balance. Please add funds first.");
       t.update(ref, {balance: Math.round((bal - charge) * 100) / 100});
       t.set(doc(collection(db, "orders")), {uid: user.uid, email: user.email, serviceId: s.id, serviceName: s.name,
         link, qty, charge, status: "pending", createdAt: serverTimestamp()});
     });
-    $("oLink").value = ""; $("oQty").value = ""; updInfo(); alert("অর্ডার হয়েছে ✅");
+    $("oLink").value = ""; $("oQty").value = ""; updInfo(); alert("Order placed ✅");
   } catch (e) { alert(e.message); }
 };
 
 /* ---------- ডিপোজিট ---------- */
 $("btnDeposit").onclick = async () => {
   const amount = +$("dAmount").value, trxId = $("dTrx").value.trim();
-  if (amount < MIN_DEPOSIT) return alert("মিনিমাম ডিপোজিট ৳" + MIN_DEPOSIT);
-  if (trxId.length < 6) return alert("সঠিক Transaction ID দিন");
+  if (amount < MIN_DEPOSIT) return alert("Minimum deposit is ৳" + MIN_DEPOSIT);
+  if (trxId.length < 6) return alert("Enter a valid Transaction ID");
   await addDoc(collection(db, "deposits"), {uid: user.uid, email: user.email, method: $("dMethod").value,
     amount, trxId, status: "pending", createdAt: serverTimestamp()});
-  $("dAmount").value = ""; $("dTrx").value = ""; alert("জমা হয়েছে, অ্যাডমিন অ্যাপ্রুভ করলে ব্যালেন্সে যোগ হবে।");
+  $("dAmount").value = ""; $("dTrx").value = ""; alert("Submitted. Balance is added after admin approval.");
 };
 
 /* ---------- অ্যাডমিন ---------- */
@@ -347,4 +434,4 @@ document.addEventListener("change", e => {
 });
 </script>
 </body>
-</html>
+                                                  </html>
