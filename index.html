@@ -175,6 +175,10 @@ body.dark :is(.card,.box,.sc,.mock,details,.det,header.top){border-color:rgba(25
 body.dark :is(input,select,select option,.plats button,.tabs button,.plat span,.mock .it){background:#3a2012;color:var(--ink)}
 body.dark .drawer{background:#2e180c}body.dark .drawer :is(i,button,a){color:#ffe0c4}body.dark .drawer>button.on{background:var(--grad)}
 body.dark .logo{color:#fff1e4}
+/* উপরের বাটন স্ক্রলে সাথে আসবে না */
+#topx{justify-content:flex-end;margin-bottom:14px}
+@media(min-width:1100px){#topx{margin-top:-68px;margin-bottom:24px}body:has(#app:not(.hide)) header.top{pointer-events:none}header .logo{pointer-events:auto}}
+@media(max-width:1099px){body:has(#app:not(.hide)) header.top{background:var(--glass);box-shadow:var(--sh);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}}
 </style></head><body>
 <div id="errbar"></div>
 <script>window.showErr=function(m){var e=document.getElementById("errbar");e.textContent=m;e.style.display="block"};window.addEventListener("error",function(e){showErr("Error: "+e.message)});window.addEventListener("unhandledrejection",function(e){showErr("Error: "+(e.reason&&e.reason.message||e.reason))});setTimeout(function(){if(!window.__loaded)showErr("Script failed to load. Check internet / try Chrome with Desktop site OFF.")},4000);</script>
@@ -183,7 +187,7 @@ body.dark .logo{color:#fff1e4}
 <header class="top"><div class="c">
   <a class="logo" href="#"><span style="color:var(--g)" class="brand">YourPanel</span></a>
   <nav id="lnav"><a href="#home">Home</a><a href="#services">Services</a><a href="#why">Why Us</a><a href="#faq">FAQ</a></nav>
-  <div id="topx"><a href="https://t.me/akmboost" target="_blank" rel="noopener" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a><button id="theme" aria-label="Dark mode"><i class="fa-solid fa-moon"></i></button><div id="chip"></div></div><div class="hb"><button class="btn o js-login" id="hSignin">Sign In</button><button class="btn js-login" id="hSignup">Get Started</button></div>
+  <div class="hb"><button class="btn o js-login" id="hSignin">Sign In</button><button class="btn js-login" id="hSignup">Get Started</button></div>
 </div></header>
 
 <!-- ========== LANDING ========== -->
@@ -249,6 +253,7 @@ body.dark .logo{color:#fff1e4}
 
 <!-- ========== DASHBOARD ========== -->
 <div id="app" class="hide"><div class="c">
+  <div id="topx"><a href="https://t.me/akmboost" target="_blank" rel="noopener" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a><button id="theme" aria-label="Dark mode"><i class="fa-solid fa-moon"></i></button><div id="chip"></div></div>
   <button class="btn" id="burger" style="margin-bottom:14px">☰ Menu</button>
 
   <div id="ov" class="ov hide"></div>
