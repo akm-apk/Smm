@@ -179,6 +179,14 @@ body.dark .logo{color:#fff1e4}
 #topx{justify-content:flex-end;margin-bottom:14px}
 @media(min-width:1100px){#topx{margin-top:-68px;margin-bottom:24px}body:has(#app:not(.hide)) header.top{pointer-events:none}header .logo{pointer-events:auto}}
 @media(max-width:1099px){body:has(#app:not(.hide)) header.top{background:var(--glass);box-shadow:var(--sh);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}}
+#svcBtn,#svcMenu button{display:block;width:100%;text-align:left;font:14px/1.5 Poppins,sans-serif;color:var(--ink);white-space:normal;overflow-wrap:anywhere;cursor:pointer}
+#svcBtn{padding:12px 36px 12px 48px;margin:5px 0;border-radius:14px;border:1.5px solid var(--line);background:rgba(255,255,255,.7)}
+#svcBtn::after{content:"▾";position:absolute;right:14px;top:50%;transform:translateY(-50%)}
+#svcMenu{max-height:320px;overflow-y:auto;border:1.5px solid var(--line);border-radius:14px;background:#fff}
+#svcMenu button{padding:10px 14px;border:0;border-bottom:1px solid var(--line);background:none}
+#svcMenu button:hover,#svcMenu button[aria-current="true"]{background:rgba(232,117,26,.18)}
+body.dark #svcBtn,body.dark #svcMenu{background:#3a2012}
+#svcMenu.hide{display:none}
 </style></head><body>
 <div id="errbar"></div>
 <script>window.showErr=function(m){var e=document.getElementById("errbar");e.textContent=m;e.style.display="block"};window.addEventListener("error",function(e){showErr("Error: "+e.message)});window.addEventListener("unhandledrejection",function(e){showErr("Error: "+(e.reason&&e.reason.message||e.reason))});setTimeout(function(){if(!window.__loaded)showErr("Script failed to load. Check internet / try Chrome with Desktop site OFF.")},4000);</script>
@@ -296,7 +304,8 @@ body.dark .logo{color:#fff1e4}
   <section id="t-order" class="card">
     <div class="fi"><i class="fa-solid fa-magnifying-glass"></i><input id="oSearch" placeholder="Search services..."><button type="button" aria-label="Search" onclick="oSearch.focus()"><i class="fa-solid fa-magnifying-glass"></i></button></div>
     <label class="lb">Category</label><div class="fi"><i id="icCat"></i><select id="oCat"></select></div>
-    <label class="lb">Service</label><div class="fi"><i id="icSvc"></i><select id="oService"></select></div>
+    <label class="lb">Service</label><div class="fi"><i id="icSvc"></i><select id="oService" hidden></select><button type="button" id="svcBtn" aria-expanded="false"></button></div>
+    <div id="svcMenu" class="hide"></div>
     <div class="muted" id="oInfo"></div>
     <label class="lb">Link</label><div class="fi"><i class="fa-solid fa-link"></i><input id="oLink" placeholder="Enter your profile URL"></div>
     <label class="lb">Quantity</label><input id="oQty" type="number" placeholder="Quantity">
@@ -424,7 +433,22 @@ function table(id, heads, rows, fn) {
 
 /* ---------- অর্ডার ---------- */
 const cur = () => services.find(s => s.id === $("oService").value);
+function syncSvc() {
+  const sel = $("oService"), opts = [...sel.options];
+  $("svcBtn").textContent = sel.selectedOptions[0]?.textContent || "No services yet";
+  $("svcMenu").innerHTML = opts.map(o => `<button type="button" data-v="${esc(o.value)}" aria-current="${o.selected}">${esc(o.textContent)}</button>`).join("");
+}
+function toggleSvc(open) {
+  $("svcMenu").classList.toggle("hide", !open);
+  $("svcBtn").setAttribute("aria-expanded", open);
+}
+$("svcBtn").onclick = () => toggleSvc($("svcMenu").classList.contains("hide"));
+$("svcMenu").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  $("oService").value = b.dataset.v; toggleSvc(false); updInfo();
+};
 function updInfo() {
+  syncSvc();
   const s = cur();
   const name = ((s?.category || "") + " " + (s?.name || "")).toLowerCase();
   const p = ["facebook","instagram","tiktok","youtube","telegram","twitter"].find(x => name.includes(x));
