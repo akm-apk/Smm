@@ -179,14 +179,23 @@ body.dark .logo{color:#fff1e4}
 #topx{justify-content:flex-end;margin-bottom:14px}
 @media(min-width:1100px){#topx{margin-top:-68px;margin-bottom:24px}body:has(#app:not(.hide)) header.top{pointer-events:none}header .logo{pointer-events:auto}}
 @media(max-width:1099px){body:has(#app:not(.hide)) header.top{background:var(--glass);box-shadow:var(--sh);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}}
-#svcBtn,#svcMenu button{display:block;width:100%;text-align:left;font:14px/1.5 Poppins,sans-serif;color:var(--ink);white-space:normal;overflow-wrap:anywhere;cursor:pointer}
-#svcBtn{position:relative;top:auto;right:auto;transform:none;height:auto;min-height:52px;color:var(--ink);padding:12px 36px 12px 48px;margin:5px 0;border-radius:14px;border:1.5px solid var(--line);background:rgba(255,255,255,.7)}
-#svcBtn::after{content:"▾";position:absolute;right:14px;top:50%;transform:translateY(-50%)}
-#svcMenu{max-height:320px;overflow-y:auto;border:1.5px solid var(--line);border-radius:14px;background:#fff}
-#svcMenu button{padding:10px 14px;border:0;border-bottom:1px solid var(--line);background:none}
-#svcMenu button:hover,#svcMenu button[aria-current="true"]{background:rgba(232,117,26,.18)}
-body.dark #svcBtn,body.dark #svcMenu{background:#3a2012}
-#svcMenu.hide{display:none}
+/* ===== Mobile polish ===== */
+.plats,.tabs{scrollbar-width:none}.plats::-webkit-scrollbar,.tabs::-webkit-scrollbar{display:none}
+@media(max-width:600px){
+  #app{padding-top:84px}
+  #topx{float:right;margin:0;gap:8px}#topx>*{height:42px;min-width:42px;font-size:15px}
+  #burger{margin-bottom:14px;padding:10px 20px}
+  .stats4{clear:both;gap:10px}
+  .sc{padding:12px;gap:10px;border-radius:18px}
+  .sc .si{width:44px;height:44px;font-size:19px;border-radius:14px}
+  .sc .v{font-size:15px;word-break:normal;overflow-wrap:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sc .l{white-space:nowrap}.sc .muted{display:none}
+  .card{padding:16px;border-radius:20px}
+  .plats button{flex:none;min-width:58px;height:58px;font-size:20px}
+  .wa{width:50px;height:50px;right:12px}.wa.tg{bottom:78px}.wa svg{width:27px;height:27px}
+  body:before,body:after{opacity:.5}
+  h1{font-size:34px}
+}
 </style></head><body>
 <div id="errbar"></div>
 <script>window.showErr=function(m){var e=document.getElementById("errbar");e.textContent=m;e.style.display="block"};window.addEventListener("error",function(e){showErr("Error: "+e.message)});window.addEventListener("unhandledrejection",function(e){showErr("Error: "+(e.reason&&e.reason.message||e.reason))});setTimeout(function(){if(!window.__loaded)showErr("Script failed to load. Check internet / try Chrome with Desktop site OFF.")},4000);</script>
@@ -205,7 +214,7 @@ body.dark #svcBtn,body.dark #svcMenu{background:#3a2012}
     <span class="pill">⚡ bKash &amp; Nagad accepted</span>
     <h1>Grow Faster. <em>Pay Less.</em></h1>
     <p>Likes, followers, views and more for Facebook, Instagram, TikTok and YouTube. Sign in with Gmail, add funds, and place your order in minutes.</p>
-    <div class="row"><button class="btn js-login">Get Started Free</button><a class="btn o" href="#services">See All Services</a></div>
+    <div class="row"><button class="btn js-login">Get Started Free</button><a class="btn o" href="#services">See All Services</a><button class="btn dark js-dl" type="button">📲 Download App</button></div>
   </div>
   <div class="mock">
     <div class="it"><span>👍 Facebook Page Likes</span><b>from ৳—</b></div>
@@ -261,7 +270,7 @@ body.dark #svcBtn,body.dark #svcMenu{background:#3a2012}
 
 <!-- ========== DASHBOARD ========== -->
 <div id="app" class="hide"><div class="c">
-  <div id="topx"><a href="https://t.me/akmboost" target="_blank" rel="noopener" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a><button id="theme" aria-label="Dark mode"><i class="fa-solid fa-moon"></i></button><div id="chip"></div></div>
+  <div id="topx"><a href="https://t.me/akmboost" target="_blank" rel="noopener" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a><button id="theme" aria-label="Dark mode"><i class="fa-solid fa-moon"></i></button><button type="button" class="js-dl" aria-label="Download App"><i class="fa-solid fa-download"></i></button><div id="chip"></div></div>
   <button class="btn" id="burger" style="margin-bottom:14px">☰ Menu</button>
 
   <div id="ov" class="ov hide"></div>
@@ -274,6 +283,7 @@ body.dark #svcBtn,body.dark #svcMenu{background:#3a2012}
     <button data-t="svc"><i class="fa-solid fa-gear"></i> Services</button>
     <button data-t="orders"><i class="fa-solid fa-box"></i> My Orders</button>
     <a href="https://t.me/akmboost" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-telegram"></i> Telegram Channel</a>
+    <button type="button" class="js-dl"><i class="fa-solid fa-download"></i> Download App</button>
     <button id="dOut"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
   </aside>
 
@@ -304,8 +314,7 @@ body.dark #svcBtn,body.dark #svcMenu{background:#3a2012}
   <section id="t-order" class="card">
     <div class="fi"><i class="fa-solid fa-magnifying-glass"></i><input id="oSearch" placeholder="Search services..."><button type="button" aria-label="Search" onclick="oSearch.focus()"><i class="fa-solid fa-magnifying-glass"></i></button></div>
     <label class="lb">Category</label><div class="fi"><i id="icCat"></i><select id="oCat"></select></div>
-    <label class="lb">Service</label><div class="fi"><i id="icSvc"></i><select id="oService" hidden></select><button type="button" id="svcBtn" aria-expanded="false"></button></div>
-    <div id="svcMenu" class="hide"></div>
+    <label class="lb">Service</label><div class="fi"><i id="icSvc"></i><select id="oService"></select></div>
     <div class="muted" id="oInfo"></div>
     <label class="lb">Link</label><div class="fi"><i class="fa-solid fa-link"></i><input id="oLink" placeholder="Enter your profile URL"></div>
     <label class="lb">Quantity</label><input id="oQty" type="number" placeholder="Quantity">
@@ -345,13 +354,21 @@ const firebaseConfig = {
   messagingSenderId: "1097174899590",
   appId: "1:1097174899590:web:dbf15dfd305b9866716a07"
 };
-const BKASH = "01864115856", NAGAD = "01614598300";
+const BKASH = "01XXXXXXXXX", NAGAD = "01XXXXXXXXX";
 const BRAND = "AKMBoost";  // আপনার প্যানেলের নাম
 document.querySelectorAll(".brand").forEach(e => e.textContent = BRAND); document.title = BRAND + " - SMM Panel";
 const MIN_DEPOSIT = 20;
+const APK_URL = "";  // এখানে APK ফাইলের লিংক বসান (যেমন GitHub Releases লিংক)
 /* ====================================== */
 
 window.__loaded = true;
+let installEv = null;
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEv = e; });
+document.querySelectorAll(".js-dl").forEach(b => b.onclick = async () => {
+  if (APK_URL) { location.href = APK_URL; return; }
+  if (installEv) { installEv.prompt(); installEv = null; return; }
+  alert("অ্যাপ ডাউনলোড লিংক শীঘ্রই আসছে।");
+});
 document.querySelector(".logo .brand").innerHTML = "AKM<b>Boost</b>";
 const setTheme = d => { document.body.classList.toggle("dark", d); document.querySelector("#theme i").className = "fa-solid fa-" + (d ? "sun" : "moon"); };
 try { setTheme(localStorage.getItem("dark") === "1"); } catch {}
@@ -433,22 +450,7 @@ function table(id, heads, rows, fn) {
 
 /* ---------- অর্ডার ---------- */
 const cur = () => services.find(s => s.id === $("oService").value);
-function syncSvc() {
-  const sel = $("oService"), opts = [...sel.options];
-  $("svcBtn").textContent = sel.selectedOptions[0]?.textContent || "No services yet";
-  $("svcMenu").innerHTML = opts.map(o => `<button type="button" data-v="${esc(o.value)}" aria-current="${o.selected}">${esc(o.textContent)}</button>`).join("");
-}
-function toggleSvc(open) {
-  $("svcMenu").classList.toggle("hide", !open);
-  $("svcBtn").setAttribute("aria-expanded", open);
-}
-$("svcBtn").onclick = () => toggleSvc($("svcMenu").classList.contains("hide"));
-$("svcMenu").onclick = e => {
-  const b = e.target.closest("button"); if (!b) return;
-  $("oService").value = b.dataset.v; toggleSvc(false); updInfo();
-};
 function updInfo() {
-  syncSvc();
   const s = cur();
   const name = ((s?.category || "") + " " + (s?.name || "")).toLowerCase();
   const p = ["facebook","instagram","tiktok","youtube","telegram","twitter"].find(x => name.includes(x));
