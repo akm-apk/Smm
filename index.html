@@ -358,10 +358,14 @@ const BKASH = "01XXXXXXXXX", NAGAD = "01XXXXXXXXX";
 const BRAND = "AKMBoost";  // আপনার প্যানেলের নাম
 document.querySelectorAll(".brand").forEach(e => e.textContent = BRAND); document.title = BRAND + " - SMM Panel";
 const MIN_DEPOSIT = 20;
-const APK_URL = "https://github.com/akm-apk/Smm/raw/refs/heads/main/akm_boost.apk";  // 
+const APK_URL = "";  // এখানে APK ফাইলের লিংক বসান (যেমন GitHub Releases লিংক)
 /* ====================================== */
 
 window.__loaded = true;
+/* অ্যাপ (APK/WebView/PWA) এর ভেতরে থাকলে Download বাটন লুকাবে */
+const inApp = /; wv\)|\bwv\b|Version\/[\d.]+.*Chrome/.test(navigator.userAgent) && /Android/.test(navigator.userAgent)
+  || matchMedia("(display-mode: standalone)").matches || navigator.standalone === true || /[?&]app=1/.test(location.search);
+if (inApp) document.querySelectorAll(".js-dl").forEach(b => b.remove());
 let installEv = null;
 addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEv = e; });
 document.querySelectorAll(".js-dl").forEach(b => b.onclick = async () => {
