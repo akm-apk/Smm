@@ -196,6 +196,7 @@ body.dark .logo{color:#fff1e4}
   body:before,body:after{opacity:.5}
   h1{font-size:34px}
 }
+select{text-overflow:ellipsis}#oInfo{margin:8px 2px 0;line-height:1.5}
 </style></head><body>
 <div id="errbar"></div>
 <script>window.showErr=function(m){var e=document.getElementById("errbar");e.textContent=m;e.style.display="block"};window.addEventListener("error",function(e){showErr("Error: "+e.message)});window.addEventListener("unhandledrejection",function(e){showErr("Error: "+(e.reason&&e.reason.message||e.reason))});setTimeout(function(){if(!window.__loaded)showErr("Script failed to load. Check internet / try Chrome with Desktop site OFF.")},4000);</script>
@@ -460,7 +461,7 @@ function updInfo() {
   const p = ["facebook","instagram","tiktok","youtube","telegram","twitter"].find(x => name.includes(x));
   $("icCat").className = p ? "fa-brands fa-" + (p === "twitter" ? "x-twitter" : p) : "fa-solid fa-layer-group";
   $("icSvc").className = "fa-solid fa-thumbs-up"; renderDetails(s); if (!s) { $("oInfo").textContent = "No services yet"; return; }
-  $("oInfo").textContent = `মিন: ${s.min} • ম্যাক্স: ${s.max}`;
+  $("oInfo").innerHTML = `<b style="color:var(--ink);font-size:14px;line-height:1.5;display:block;margin-bottom:2px">${esc(s.name)}</b>মিন: ${s.min} • ম্যাক্স: ${s.max}`;
   $("oCharge").textContent = tk((+$("oQty").value || 0) * s.rate / 1000);
 }
 function renderDetails(s) {
