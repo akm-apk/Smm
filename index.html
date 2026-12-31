@@ -486,7 +486,7 @@ function fillCats() {
 }
 function fillSvc() {
   const c = $("oCat").value, items = shown.filter(x => (x.category || "General") === c), old = $("oService").value;
-  $("oService").innerHTML = items.map(x => `<option value="${x.id}">${esc(x.name)} — ${tk(x.rate)}/1000</option>`).join("");
+  $("oService").innerHTML = items.map(x => `<option value="${x.id}">${tk(x.rate)}/1000 • ${esc(x.name.length > 34 ? x.name.slice(0, 34) + "…" : x.name)}</option>`).join("");
   if (items.some(i => i.id === old)) $("oService").value = old;
   updInfo();
 }
